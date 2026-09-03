@@ -178,12 +178,42 @@ _IRAQI_MARKERS: dict[str, float] = {
     "گلت": 0.8,
 }
 
+# Yemeni dialect markers
+_YEMENI_MARKERS: dict[str, float] = {
+    # Question words
+    "عليش": 1.0,
+    "إيش": 0.8,
+    "ايش": 0.7,
+    # Pronouns
+    "حن": 0.8,
+    "حِن": 0.8,
+    # Common words
+    "مبين": 0.9,
+}
+
+# Sudanese dialect markers
+_SUDANESE_MARKERS: dict[str, float] = {
+    # Question words
+    "شنو": 1.0,
+    "شِنو": 0.9,
+    "شينو": 0.8,
+    # Pronouns & common words
+    "زول": 1.0,
+    "داير": 0.9,
+    "دايرة": 0.9,
+    # Greetings
+    "كيفنك": 1.0,
+    "كيفنيك": 1.0,
+}
+
 _DIALECT_LEXICONS = {
     Dialect.EGYPTIAN: _EGYPTIAN_MARKERS,
     Dialect.GULF: _GULF_MARKERS,
     Dialect.LEVANTINE: _LEVANTINE_MARKERS,
     Dialect.MAGHREBI: _MAGHREBI_MARKERS,
     Dialect.IRAQI: _IRAQI_MARKERS,
+    Dialect.YEMENI: _YEMENI_MARKERS,
+    Dialect.SUDANESE: _SUDANESE_MARKERS,
 }
 
 # Characters/patterns that strongly indicate non-MSA
