@@ -55,6 +55,38 @@ class TestLevantineDetection:
         assert result.dialect == Dialect.LEVANTINE
 
 
+class TestYemeniDetection:
+    def test_detects_عليش(self, detector):
+        result = detector.detect("عليش جايت متأخر اليوم")
+        assert result.dialect == Dialect.YEMENI
+
+    def test_detects_إيش(self, detector):
+        result = detector.detect("إيش هذا اللي تسويه")
+        assert result.dialect == Dialect.YEMENI
+
+    def test_detects_حن(self, detector):
+        result = detector.detect("حن بنروح السوق بكرة إن شاء الله")
+        assert result.dialect == Dialect.YEMENI
+
+
+class TestSudaneseDetection:
+    def test_detects_زول(self, detector):
+        result = detector.detect("أنت زول طيب وطيب")
+        assert result.dialect == Dialect.SUDANESE
+
+    def test_detects_شنو(self, detector):
+        result = detector.detect("عايز شنو من المحل ده")
+        assert result.dialect == Dialect.SUDANESE
+
+    def test_detects_داير(self, detector):
+        result = detector.detect("داير أروح عندك بعدين")
+        assert result.dialect == Dialect.SUDANESE
+
+    def test_detects_كيفنك(self, detector):
+        result = detector.detect("كيفنك اليوم؟ الحمد لله تمام")
+        assert result.dialect == Dialect.SUDANESE
+
+
 class TestMSADetection:
     def test_detects_msa_function_words(self, detector):
         result = detector.detect("الذي يجتهد في عمله سينجح بإذن الله")
@@ -77,6 +109,8 @@ class TestResultStructure:
             Dialect.LEVANTINE,
             Dialect.MAGHREBI,
             Dialect.IRAQI,
+            Dialect.YEMENI,
+            Dialect.SUDANESE,
         }
         assert expected.issubset(score_dialects)
 

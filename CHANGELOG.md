@@ -18,6 +18,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - `ArabicNLP.extract_keywords()`, `.profile()`, `.analyze_document()`, `.batch_analyze()`, `.content_words()`, `.split_sentences()`
 - CI/CD: GitHub Actions (lint, test matrix, build, web smoke), release workflow, Dependabot
 - Documentation: `CODE_OF_CONDUCT.md`, `SECURITY.md`, `docs/API.md`, `docs/WEBAPP.md`
+- **Dialect detection** now ships lexical markers for **Yemeni** and **Sudanese** Arabic, completing support for all eight advertised dialects (`عليش`, `إيش`, `حن`, `مبين`; `زول`, `شنو`, `داير`, `كيفنك`)
 
 ### Fixed
 - Morphology root extraction for trilateral words like `كتب` (proclitic `ك` no longer over-strips)
